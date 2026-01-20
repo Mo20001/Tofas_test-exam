@@ -1,0 +1,104 @@
+/* ========================================
+   TOFAS Programming Test System - Styles
+   ======================================== */
+
+/* Body & Background */
+body {
+  font-family: 'Inter', 'Cairo', sans-serif;
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+  -webkit-user-select: none;
+  background-image: url('public/background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: rgba(249, 250, 251, 0.90);
+  backdrop-filter: blur(8px);
+}
+
+.dark body::before {
+  background-color: rgba(15, 23, 42, 0.92);
+}
+
+/* Code Font */
+.code-font {
+  font-family: 'Fira Code', monospace;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Glass Effects */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dark .glass-panel {
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+}
+
+.dark .glass-card {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+
+/* RTL/LTR Support */
+.rtl {
+  direction: rtl;
+}
+
+.ltr {
+  direction: ltr;
+}
+
+/* Force code elements to always be LTR */
+.code-font {
+  direction: ltr !important;
+  text-align: left !important;
+}
